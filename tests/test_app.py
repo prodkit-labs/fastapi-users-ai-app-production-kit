@@ -34,6 +34,14 @@ def test_api_accepts_invite_and_denies_expired_invite() -> None:
     assert accepted.status_code == 200
     assert accepted.json()["state"] == "accepted"
 
+    orgs = client.get("/organizations")
+    invited_seat = next(
+        seat
+        for seat in orgs.json()[0]["seats"]
+        if seat["user_id"] == "user-invited"
+    )
+    assert invited_seat["state"] == "active"
+
     expired = client.post(
         "/invites/invite-expired/accept",
         json={"user_id": "user-invited"},

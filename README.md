@@ -13,6 +13,7 @@ access and feature scopes.
 - fixture users and organizations
 - active, invited, suspended, and removed seat states
 - invite lifecycle with hashed tokens and expiry/revocation states
+- accepted invites activate the matching organization seat in the local fixture
 - email lifecycle records for invite, verification, password reset, and
   suppressed delivery
 - AI feature-scope handoff checks

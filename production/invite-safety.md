@@ -8,5 +8,6 @@ Minimum rules:
 - expire invites
 - support explicit revocation
 - record acceptance with user id and organization id
+- activate the matching organization seat only after the invite is accepted
 - deny expired and revoked invites
 - audit every acceptance and denial

@@ -17,6 +17,10 @@ def test_invite_acceptance_and_denials() -> None:
     accepted = service.accept_invite("invite-pending", "user-invited")
     assert accepted.state == "accepted"
     assert accepted.accepted_by_user_id == "user-invited"
+    org = service.list_organizations()[0]
+    activated = next(seat for seat in org.seats if seat.user_id == "user-invited")
+    assert activated.state == "active"
+    assert "chat" in activated.scopes
 
     with pytest.raises(ValueError):
         service.accept_invite("invite-expired", "user-invited")

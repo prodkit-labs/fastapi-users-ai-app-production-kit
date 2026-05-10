@@ -64,6 +64,11 @@ class AiAuthService:
             update={"state": "accepted", "accepted_by_user_id": user_id}
         )
         self.invites[invite_id] = accepted
+        self._activate_invited_seat(
+            organization_id=invite.organization_id,
+            user_id=user_id,
+            role=invite.role,
+        )
         self._record_event(
             actor_id=user_id,
             subject_user_id=user_id,
@@ -160,6 +165,43 @@ class AiAuthService:
 
     def _find_seat(self, org: Organization, user_id: str) -> Seat | None:
         return next((seat for seat in org.seats if seat.user_id == user_id), None)
+
+    def _activate_invited_seat(
+        self,
+        *,
+        organization_id: str,
+        user_id: str,
+        role: str,
+    ) -> None:
+        org = self.organizations[organization_id]
+        updated_seats: list[Seat] = []
+        found = False
+        for seat in org.seats:
+            if seat.user_id == user_id and seat.state == "invited":
+                updated_seats.append(
+                    seat.model_copy(
+                        update={
+                            "role": role,
+                            "state": "active",
+                            "scopes": ["chat"],
+                        }
+                    )
+                )
+                found = True
+            else:
+                updated_seats.append(seat)
+        if not found:
+            updated_seats.append(
+                Seat(
+                    user_id=user_id,
+                    role=role,
+                    state="active",
+                    scopes=["chat"],
+                )
+            )
+        self.organizations[organization_id] = org.model_copy(
+            update={"seats": updated_seats}
+        )
 
     def _record_event(
         self,
