@@ -23,6 +23,7 @@ dev = [
   "pip-audit>=2.7",
   "pytest>=8.2",
   "ruff>=0.6",
+  "wheel>=0.43",
 ]
 
 [tool.setuptools.packages.find]
