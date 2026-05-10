@@ -1,0 +1,32 @@
+[
+  {
+    "user_id": "user-owner",
+    "email": "owner@example.com",
+    "display_name": "Example Owner",
+    "verified": true
+  },
+  {
+    "user_id": "user-analyst",
+    "email": "analyst@example.com",
+    "display_name": "Example Analyst",
+    "verified": true
+  },
+  {
+    "user_id": "user-suspended",
+    "email": "suspended@example.com",
+    "display_name": "Suspended User",
+    "verified": true
+  },
+  {
+    "user_id": "user-removed",
+    "email": "removed@example.com",
+    "display_name": "Removed User",
+    "verified": false
+  },
+  {
+    "user_id": "user-invited",
+    "email": "invited@example.com",
+    "display_name": "Invited User",
+    "verified": false
+  }
+]

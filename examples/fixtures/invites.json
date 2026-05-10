@@ -1,0 +1,46 @@
+[
+  {
+    "invite_id": "invite-pending",
+    "organization_id": "org-acme",
+    "email": "new-member@example.com",
+    "role": "member",
+    "token_hash": "sha256:pending-token-fixture",
+    "state": "pending",
+    "expires_at": "2026-06-01T00:00:00Z",
+    "accepted_by_user_id": null,
+    "reason": null
+  },
+  {
+    "invite_id": "invite-accepted",
+    "organization_id": "org-acme",
+    "email": "accepted@example.com",
+    "role": "member",
+    "token_hash": "sha256:accepted-token-fixture",
+    "state": "accepted",
+    "expires_at": "2026-06-01T00:00:00Z",
+    "accepted_by_user_id": "user-analyst",
+    "reason": "accepted by user"
+  },
+  {
+    "invite_id": "invite-expired",
+    "organization_id": "org-acme",
+    "email": "expired@example.com",
+    "role": "member",
+    "token_hash": "sha256:expired-token-fixture",
+    "state": "expired",
+    "expires_at": "2026-01-01T00:00:00Z",
+    "accepted_by_user_id": null,
+    "reason": "expired before acceptance"
+  },
+  {
+    "invite_id": "invite-revoked",
+    "organization_id": "org-acme",
+    "email": "revoked@example.com",
+    "role": "member",
+    "token_hash": "sha256:revoked-token-fixture",
+    "state": "revoked",
+    "expires_at": "2026-06-01T00:00:00Z",
+    "accepted_by_user_id": null,
+    "reason": "revoked by owner"
+  }
+]

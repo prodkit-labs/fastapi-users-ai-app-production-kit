@@ -1,0 +1,4 @@
+{"event_id":"evt-0001","actor_id":"user-invited","subject_user_id":"user-invited","organization_id":"org-acme","action":"invite.accept","outcome":"accepted","reason":"pending invite accepted","timestamp":"2026-05-10T00:00:01Z"}
+{"event_id":"evt-0002","actor_id":"user-owner","subject_user_id":"user-owner","organization_id":"org-acme","action":"auth.handoff","outcome":"allowed","reason":"active seat has feature scope","timestamp":"2026-05-10T00:00:02Z"}
+{"event_id":"evt-0003","actor_id":"user-suspended","subject_user_id":"user-suspended","organization_id":"org-acme","action":"auth.handoff","outcome":"denied","reason":"seat is suspended","timestamp":"2026-05-10T00:00:03Z"}
+{"event_id":"evt-0004","actor_id":"user-analyst","subject_user_id":"user-analyst","organization_id":"org-acme","action":"auth.handoff","outcome":"denied","reason":"feature scope missing","timestamp":"2026-05-10T00:00:04Z"}

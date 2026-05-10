@@ -1,0 +1,43 @@
+{
+  "decision_count": 3,
+  "allowed": 1,
+  "denied": 2,
+  "decisions": [
+    {
+      "user_id": "user-owner",
+      "organization_id": "org-acme",
+      "feature": "chat",
+      "seat_state": "active",
+      "scopes": [
+        "chat",
+        "retrieval",
+        "admin"
+      ],
+      "allowed": true,
+      "reason": "active seat has feature scope"
+    },
+    {
+      "user_id": "user-suspended",
+      "organization_id": "org-acme",
+      "feature": "chat",
+      "seat_state": "suspended",
+      "scopes": [
+        "chat"
+      ],
+      "allowed": false,
+      "reason": "seat is suspended"
+    },
+    {
+      "user_id": "user-analyst",
+      "organization_id": "org-acme",
+      "feature": "admin",
+      "seat_state": "active",
+      "scopes": [
+        "chat",
+        "retrieval"
+      ],
+      "allowed": false,
+      "reason": "feature scope missing"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "organization_id": "org-acme",
+    "name": "Example Workspace",
+    "plan": "team",
+    "seats": [
+      {
+        "user_id": "user-owner",
+        "role": "owner",
+        "state": "active",
+        "scopes": ["chat", "retrieval", "admin"]
+      },
+      {
+        "user_id": "user-analyst",
+        "role": "member",
+        "state": "active",
+        "scopes": ["chat", "retrieval"]
+      },
+      {
+        "user_id": "user-suspended",
+        "role": "member",
+        "state": "suspended",
+        "scopes": ["chat"]
+      },
+      {
+        "user_id": "user-removed",
+        "role": "member",
+        "state": "removed",
+        "scopes": []
+      },
+      {
+        "user_id": "user-invited",
+        "role": "member",
+        "state": "invited",
+        "scopes": ["chat"]
+      }
+    ]
+  }
+]

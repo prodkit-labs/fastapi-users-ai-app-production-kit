@@ -1,0 +1,38 @@
+[
+  {
+    "email_event_id": "email-001",
+    "kind": "invite",
+    "state": "sent",
+    "to_email": "new-member@example.com",
+    "organization_id": "org-acme",
+    "invite_id": "invite-pending",
+    "reason": "invite email queued for delivery"
+  },
+  {
+    "email_event_id": "email-002",
+    "kind": "verification",
+    "state": "sent",
+    "to_email": "invited@example.com",
+    "organization_id": "org-acme",
+    "invite_id": null,
+    "reason": "verification requested"
+  },
+  {
+    "email_event_id": "email-003",
+    "kind": "password_reset",
+    "state": "queued",
+    "to_email": "analyst@example.com",
+    "organization_id": "org-acme",
+    "invite_id": null,
+    "reason": "reset requested"
+  },
+  {
+    "email_event_id": "email-004",
+    "kind": "invite",
+    "state": "suppressed",
+    "to_email": "suppressed@example.com",
+    "organization_id": "org-acme",
+    "invite_id": null,
+    "reason": "recipient is on local suppression list"
+  }
+]
